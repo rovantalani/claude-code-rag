@@ -1,4 +1,4 @@
-# GitHub RAG — Claude Code Codebase Q&A
+# claude-code-rag 🔍
 
 Ask natural-language questions about the Claude Code source code. Answers are grounded in the actual repository, with retrieved source chunks shown alongside every response.
 
@@ -35,7 +35,7 @@ Claude Code Source (v2.1.88, ~163k lines of TypeScript)
 | Chunking | Code-aware: splits at language-specific declaration boundaries to keep each chunk semantically whole |
 | Embedding | `all-mpnet-base-v2` — 768-dim, runs locally with no API cost |
 | Vector store | ChromaDB — persistent local storage, batch upsert |
-| Retrieval | ANN search, top-3 results |
+| Retrieval | ANN search, top-k results |
 | LLM integration | Claude API with source-grounded prompting and file attribution |
 | UI | Streamlit — answer + retrieved source chunks side by side |
 
@@ -44,8 +44,8 @@ Claude Code Source (v2.1.88, ~163k lines of TypeScript)
 **Prerequisites:** Python 3.10+, [Anthropic API key](https://console.anthropic.com)
 
 ```bash
-git clone https://github.com/rovantalani/github-rag.git
-cd github-rag
+git clone https://github.com/rovantalani/claude-code-rag.git
+cd claude-code-rag
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env   # add your ANTHROPIC_API_KEY
@@ -70,7 +70,7 @@ Open http://localhost:8501.
 ## File structure
 
 ```
-github-rag/
+claude-code-rag/
 ├── 01_ingest.ipynb    # pipeline: clone → chunk → embed → store
 ├── app.py             # Streamlit Q&A UI
 ├── requirements.txt
